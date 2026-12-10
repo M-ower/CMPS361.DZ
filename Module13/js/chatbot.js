@@ -1,12 +1,59 @@
 
-// Module 13 - AutoKnowledge Chatbot
-// Handles chat messages and communication with the PHP backend.
+// Module 13B - AutoKnowledge Chatbot
+// Handles automatic popup, chat messages, and PHP backend communication.
 
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
 const chatMessages = document.getElementById("chatMessages");
 const sendButton = document.getElementById("sendButton");
 const suggestionButtons = document.querySelectorAll(".suggestion-button");
+
+const chatPopup = document.getElementById("chatPopup");
+const chatLauncher = document.getElementById("chatLauncher");
+const closeChatButton = document.getElementById("closeChatButton");
+
+let popupTimer;
+
+// Open the chatbot popup.
+function openChat() {
+    clearTimeout(popupTimer);
+
+    chatPopup.hidden = false;
+    chatPopup.setAttribute("aria-hidden", "false");
+
+    chatLauncher.hidden = true;
+    chatLauncher.setAttribute("aria-expanded", "true");
+
+    userInput.focus();
+}
+
+// Close the chatbot popup.
+function closeChat() {
+    chatPopup.hidden = true;
+    chatPopup.setAttribute("aria-hidden", "true");
+
+    chatLauncher.hidden = false;
+    chatLauncher.setAttribute("aria-expanded", "false");
+
+    chatLauncher.focus();
+}
+
+// Automatically open the chatbot after 10 seconds.
+window.addEventListener("load", function () {
+    popupTimer = window.setTimeout(function () {
+        openChat();
+    }, 10000);
+});
+
+// Open chatbot using the floating launcher.
+chatLauncher.addEventListener("click", function () {
+    openChat();
+});
+
+// Close chatbot using the close button.
+closeChatButton.addEventListener("click", function () {
+    closeChat();
+});
 
 // Add a message to the chat window.
 function addMessage(message, sender) {
@@ -122,9 +169,4 @@ suggestionButtons.forEach(function (button) {
             sendQuestion(question);
         }
     });
-});
-
-// Focus the input when the page loads.
-window.addEventListener("load", function () {
-    userInput.focus();
 });
